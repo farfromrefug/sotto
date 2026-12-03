@@ -9,6 +9,9 @@ private final class AppDelegate: NSObject, NSApplicationDelegate {
         NSApplication.shared.setActivationPolicy(.accessory)
     }
 
+    // The menu bar item is the app: it has no windows, and must outlive any that close.
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
+
     func applicationWillTerminate(_ notification: Notification) { model.willQuit() }
 }
 
@@ -37,7 +40,7 @@ struct SottoApp: App {
                 ?? NSImage()
         }
         image.isTemplate = true
-        image.size = NSSize(width: 26, height: 16)
+        image.size = NSSize(width: 20, height: 12)
         return image
     }()
 }

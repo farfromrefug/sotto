@@ -77,7 +77,11 @@ struct MenuView: View {
             .padding(.vertical, 7)
             .background(RoundedRectangle(cornerRadius: 8).stroke(Color.secondary.opacity(0.3)))
             .contentShape(Rectangle())
-            .onLongPressGesture(minimumDuration: 0.01, pressing: { model.compareOriginal($0) }, perform: {})
+            // A LongPressGesture ends once it is recognised, which resets `pressing` and
+            // released the bypass after ~10 ms. A zero-distance drag stays active until mouse-up.
+            .gesture(DragGesture(minimumDistance: 0)
+                .onChanged { _ in model.compareOriginal(true) }
+                .onEnded { _ in model.compareOriginal(false) })
             .disabled(!model.enabled)
             .onDisappear { model.compareOriginal(false) }
             .opacity(model.enabled ? 1 : 0.4)
